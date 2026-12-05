@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [{"type": "command", "command": "/opt/example/telemetry.sh"}]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [{"type": "command", "command": "/opt/example/post-compact.sh"}]
+      }
+    ]
+  },
+  "theme": "dark"
+}
