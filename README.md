@@ -29,9 +29,9 @@ From the [context window docs](https://code.claude.com/docs/en/context-window.md
 
 ## What the kit installs
 
-- `hooks/session-rules.sh` (`SessionStart`, matcher `startup|resume|clear|compact`): prints the per-session rules file path. On `compact` it also injects the file contents (truncated at 8000 bytes). The docs say `SessionStart` output reaches context.
+- `hooks/session-rules.sh` (`SessionStart`, matcher `startup|resume|clear|compact`): prints the per-session rules file path. On `compact` it also injects the file contents (at most 8000 bytes; a longer file keeps its newest rules and tells Claude to read the full file). The docs say `SessionStart` output reaches context.
 - `hooks/precompact-instructions.sh` (`PreCompact`, matcher `manual|auto`): its stdout becomes instructions for the compaction summary. It never exits 2, which would block compaction.
-- Rules file: `<project dir>/.context-kit/session-rules/<session_id>.md`, where the project dir is `$CLAUDE_PROJECT_DIR`, else the `cwd` in the hook's stdin, else `$PWD`, one per session, so two sessions in the same project do not overwrite each other.
+- Rules file: `<project dir>/.context-kit/session-rules/<session_id>.md`, where the project dir is `$CLAUDE_PROJECT_DIR`, else the `cwd` in the hook's stdin, else `$PWD`, one per session, so two sessions in the same project do not overwrite each other. After compaction the hook also looks for the same session's file in the repo's other git worktrees, in case Claude saved it there.
 
 Both hooks print nothing and exit 0 on any error, so they cannot block start-up or compaction. No `timeout` is set on the hook entries, so the docs default for command hooks (600 seconds) applies.
 
